@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Генератор идей для постов в инстаграм</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --card: #1a1a21;
+      --text: #f4f4f7;
+      --muted: #a7a7b5;
+      --accent: #e1306c;
+      --accent-2: #f77737;
+      --line: #2a2a35;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(225, 48, 108, 0.25), transparent 40%),
+        radial-gradient(circle at top right, rgba(247, 119, 55, 0.18), transparent 35%),
+        var(--bg);
+    }
+
+    main {
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    li button {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    li button:hover,
+    li button.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      display: none;
+    }
+
+    .result.visible {
+      display: block;
+    }
+
+    .result h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+    }
+
+    .result ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      color: #ececf2;
+    }
+
+    .result p {
+      margin: 0;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Генератор идей для постов в инстаграм</h1>
+    <p class="lead">Выберите, что нужно сегодня:</p>
+
+    <ol>
+      <li>
+        <button type="button" data-type="posts">1. 5 идей для постов для экспертов</button>
+      </li>
+      <li>
+        <button type="button" data-type="stories">2. 3–4 идеи для сториз на сегодня</button>
+      </li>
+      <li>
+        <button type="button" data-type="week">3. Контент-план на всю неделю</button>
+      </li>
+    </ol>
+
+    <section class="result" id="result" aria-live="polite">
+      <h2 id="result-title"></h2>
+      <div id="result-body"></div>
+    </section>
+  </main>
+
+  <script>
+    const ideas = {
+      posts: {
+        title: "5 идей для постов для экспертов",
+        items: [
+          "Разбор типичной ошибки клиентов: почему она возникает и как её исправить за 3 шага.",
+          "Кейс «до / после»: задача клиента, ваши действия и измеримый результат.",
+          "Мифы и факты в вашей нише: 4 популярных заблуждения и короткие пояснения.",
+          "Мини-гайд: пошаговая инструкция, которую можно сохранить и применить сразу.",
+          "Ответ на частый вопрос аудитории: коротко, по делу, с примером из практики."
+        ]
+      },
+      stories: {
+        title: "Идеи для сториз на сегодня",
+        items: [
+          "Утренний вопрос в стикерах: «Какая тема разобрать сегодня?»",
+          "Закулисье рабочего дня: 2–3 кадра процесса без постановки.",
+          "Быстрый совет дня: одна мысль, которую можно применить за 5 минут.",
+          "Опрос: «Что полезнее — чек-лист или разбор кейса?»"
+        ]
+      },
+      week: {
+        title: "Контент-план на всю неделю",
+        items: [
+          "Понедельник: экспертный пост — разбор ошибки клиентов.",
+          "Вторник: сториз с опросом и ответами на вопросы.",
+          "Среда: карусель с мини-гайдом и чек-листом.",
+          "Четверг: кейс клиента и короткий вывод.",
+          "Пятница: мифы и факты в нише.",
+          "Суббота: личный пост — закулисье и ценности.",
+          "Воскресенье: итоги недели и анонс следующей темы."
+        ]
+      }
+    };
+
+    const result = document.getElementById("result");
+    const resultTitle = document.getElementById("result-title");
+    const resultBody = document.getElementById("result-body");
+    const buttons = document.querySelectorAll("button[data-type]");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const data = ideas[button.dataset.type];
+        buttons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        resultTitle.textContent = data.title;
+        resultBody.innerHTML = `<ul>${data.items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+        result.classList.add("visible");
+      });
+    });
+  </script>
+</body>
+</html>
