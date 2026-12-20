@@ -6,13 +6,18 @@
   <title>Генератор идей для постов в инстаграм</title>
   <style>
     :root {
-      --bg: #0f0f12;
-      --card: #1a1a21;
-      --text: #f4f4f7;
-      --muted: #a7a7b5;
-      --accent: #e1306c;
-      --accent-2: #f77737;
-      --line: #2a2a35;
+      --bg: #fff4f8;
+      --text: #4a3a48;
+      --muted: #7a6474;
+      --heading: #ff2d87;
+      --heading-2: #ff6b2d;
+      --card: #ffffff;
+      --line: #f3d4e2;
+      --pink: #ffd6e8;
+      --peach: #ffe4cc;
+      --mint: #d8f5e8;
+      --lilac: #e6dcff;
+      --sky: #d7efff;
     }
 
     * {
@@ -25,21 +30,39 @@
       font-family: "Segoe UI", Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at top left, rgba(225, 48, 108, 0.25), transparent 40%),
-        radial-gradient(circle at top right, rgba(247, 119, 55, 0.18), transparent 35%),
+        radial-gradient(circle at top left, var(--pink), transparent 42%),
+        radial-gradient(circle at top right, var(--peach), transparent 38%),
+        radial-gradient(circle at bottom left, var(--mint), transparent 36%),
+        radial-gradient(circle at bottom right, var(--lilac), transparent 40%),
         var(--bg);
     }
 
     main {
       width: min(760px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 48px 0 64px;
+      padding: 40px 0 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      flex: 0 0 64px;
+      animation: logo-pop 0.7s ease both;
     }
 
     h1 {
-      margin: 0 0 12px;
+      margin: 0;
       font-size: clamp(28px, 5vw, 42px);
       line-height: 1.15;
+      color: var(--heading);
+      text-shadow: 0 2px 0 #ffd0e4;
     }
 
     .lead {
@@ -59,37 +82,52 @@
     li button {
       width: 100%;
       text-align: left;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 16px;
+      border: 2px solid transparent;
+      color: #3d2d3a;
+      border-radius: 18px;
       padding: 18px 20px;
       font-size: 18px;
+      font-weight: 600;
       cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
+
+    li:nth-child(1) button { background: var(--pink); }
+    li:nth-child(2) button { background: var(--peach); }
+    li:nth-child(3) button { background: var(--mint); }
 
     li button:hover,
     li button.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
+      transform: translateY(-2px);
+      border-color: var(--heading);
+      box-shadow: 0 8px 18px rgba(255, 45, 135, 0.16);
     }
 
     .result {
       margin-top: 24px;
       padding: 22px;
       background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      display: none;
+      border: 2px solid var(--lilac);
+      border-radius: 20px;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateX(-48px);
+      pointer-events: none;
     }
 
     .result.visible {
-      display: block;
+      max-height: 800px;
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      animation: slide-out 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .result h2 {
       margin: 0 0 14px;
-      font-size: 22px;
+      font-size: 24px;
+      color: var(--heading-2);
     }
 
     .result ul {
@@ -97,18 +135,93 @@
       padding-left: 20px;
       display: grid;
       gap: 10px;
-      color: #ececf2;
+      color: var(--text);
     }
 
-    .result p {
-      margin: 0;
-      color: var(--muted);
+    .result li {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+
+    .result.visible li {
+      animation: item-slide 0.45s ease both;
+    }
+
+    .result.visible li:nth-child(1) { animation-delay: 0.08s; }
+    .result.visible li:nth-child(2) { animation-delay: 0.14s; }
+    .result.visible li:nth-child(3) { animation-delay: 0.2s; }
+    .result.visible li:nth-child(4) { animation-delay: 0.26s; }
+    .result.visible li:nth-child(5) { animation-delay: 0.32s; }
+    .result.visible li:nth-child(6) { animation-delay: 0.38s; }
+    .result.visible li:nth-child(7) { animation-delay: 0.44s; }
+
+    @keyframes logo-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.6) rotate(-12deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    @keyframes slide-out {
+      from {
+        opacity: 0;
+        max-height: 0;
+        transform: translateX(-56px);
+      }
+      to {
+        opacity: 1;
+        max-height: 800px;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes item-slide {
+      from {
+        opacity: 0;
+        transform: translateX(-28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand {
+        align-items: flex-start;
+      }
+
+      .logo {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+      }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>Генератор идей для постов в инстаграм</h1>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="ig" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f9ce34"/>
+            <stop offset="0.35" stop-color="#ee2a7b"/>
+            <stop offset="0.7" stop-color="#6228d7"/>
+            <stop offset="1" stop-color="#4f5bd5"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#ig)"/>
+        <rect x="16" y="16" width="32" height="32" rx="10" fill="none" stroke="#fff" stroke-width="3.4"/>
+        <circle cx="32" cy="32" r="8.2" fill="none" stroke="#fff" stroke-width="3.4"/>
+        <circle cx="42.6" cy="21.4" r="2.3" fill="#fff"/>
+      </svg>
+      <h1>Генератор идей для постов в инстаграм</h1>
+    </div>
     <p class="lead">Выберите, что нужно сегодня:</p>
 
     <ol>
@@ -176,6 +289,8 @@
         button.classList.add("active");
         resultTitle.textContent = data.title;
         resultBody.innerHTML = `<ul>${data.items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+        result.classList.remove("visible");
+        void result.offsetWidth;
         result.classList.add("visible");
       });
     });
